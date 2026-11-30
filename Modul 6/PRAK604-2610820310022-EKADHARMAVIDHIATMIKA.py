@@ -4,25 +4,16 @@ pesan = input()
 if len(kode) != len(pesan):
     print("Panjang kalimat berbeda, pesan palsu")
 else:
+    hasil = ""
     bintang = 0
     pagar = 0
-    hasil = []
-    
-    for k, p in zip(kode, pesan):
-        if k == ' ' and p == ' ':
-            hasil.append(' ')
-        elif k == p:
-            hasil.append('*')
+
+    for i in range(len(kode)):
+        if kode[i] == " " and pesan[i] == " ":
+            hasil += " "
+        elif kode[i] == pesan[i]:
+            hasil += "*"
             bintang += 1
         else:
-            hasil.append('#')
+            hasil += "#"
             pagar += 1
-            
-    print("".join(hasil))
-    print(f"*={bintang}")
-    print(f"#={pagar}")
-    
-    if bintang >= pagar:
-        print("Pesan Asli")
-    else:
-        print("Pesan Palsu")
